@@ -12,7 +12,8 @@ const THEMES: Array<{ nom: string; c: Record<string, string> }> = [
   { nom: 'Bleu nuit',            c: { creme: '#EEF2F8', carte: '#FFFFFF', encre: '#16233D', nuit: '#16233D', or: '#4A6FB5', orClair: '#6E8FC9', orFonce: '#35528C' } },
   { nom: 'Vert sauge',           c: { creme: '#F1F5F0', carte: '#FFFFFF', encre: '#233226', nuit: '#2C3B2E', or: '#6E8F6B', orClair: '#8FAD8C', orFonce: '#547050' } },
   { nom: 'Aubergine & Crème',    c: { creme: '#F6EFEA', carte: '#FFFBFA', encre: '#3A1E33', nuit: '#3A1E33', or: '#7B3F61', orClair: '#9E5C7F', orFonce: '#5E2E49' } },
-  { nom: 'Or & Noir',            c: { creme: '#14120E', carte: '#211D15', encre: '#F5EDDF', nuit: '#1C1810', or: '#C9A227', orClair: '#E0BC4A', orFonce: '#A07C15' } }
+  { nom: 'Or & Noir',            c: { creme: '#14120E', carte: '#211D15', encre: '#F5EDDF', nuit: '#1C1810', or: '#C9A227', orClair: '#E0BC4A', orFonce: '#A07C15' } },
+  { nom: 'Shein (blanc & rouge)', c: { creme: '#FFFFFF', carte: '#FFFFFF', encre: '#222222', nuit: '#17161A', or: '#F94E56', orClair: '#FF7E8A', orFonce: '#D8313F' } }
 ];
 
 const POLICES = ['Playfair Display', 'Cormorant Garamond', 'Marcellus', 'DM Serif Display', 'Lora', 'Poppins', 'Montserrat', 'DM Sans', 'Jost', 'Inter'];
