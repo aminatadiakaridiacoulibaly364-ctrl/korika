@@ -18,7 +18,11 @@ export default async function Page({ params }: { params: { id: string } }) {
         <p className="flex justify-between py-1 text-sm"><span>Livraison ({order.deliveryMode})</span><span>{order.deliveryFee.toLocaleString('fr-FR')} FCFA</span></p>
         <p className="mt-2 flex justify-between border-t pt-2 font-semibold"><span>Total</span><span>{order.total.toLocaleString('fr-FR')} FCFA</span></p>
       </div>
-      <a href="/" className="btn-or mt-8 inline-block">Retour à la boutique</a>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`/facture/${order.reference}`} className="btn-or">Voir ma facture</a>
+        <a href={`/suivi?ref=${order.reference}`} className="rounded-full border border-black/10 px-6 py-3 font-semibold transition hover:bg-or/10">Suivre ma commande</a>
+      </div>
+      <a href="/" className="mt-3 block text-sm text-or-fonce hover:underline">Retour à la boutique</a>
     </div>
   );
 }

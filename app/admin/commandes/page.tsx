@@ -16,6 +16,13 @@ export default function Commandes() {
   useEffect(() => { load(); }, []);
 
   const setStatus = async (id: string, s: string) => { await fetch('/api/orders/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: s }) }); load(); };
+  const renvoyerFacture = async (o: any) => {
+    let dest = o.email;
+    if (!dest) { const saisi = window.prompt('Adresse e-mail du client pour la facture :'); if (!saisi) return; dest = saisi; }
+    const res = await fetch('/api/admin/orders/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id, email: dest }) });
+    const d = await res.json();
+    alert(res.ok ? 'Facture envoyée à ' + dest + '.' : (d.error || 'Erreur.'));
+  };
   const waContact = (o: any) => window.open('https://wa.me/' + (o.phone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour ' + o.fullName + ', au sujet de votre commande ' + o.reference + ' chez KORIKA COLLECTION...'), '_blank');
 
   const shown = list.filter((o: any) => (!q || (o.reference + o.fullName + o.phone).toLowerCase().includes(q.toLowerCase())) && (!statut || o.status === statut));
@@ -35,6 +42,7 @@ export default function Commandes() {
               <div>
                 <p className="font-semibold">{o.reference} : {o.fullName}</p>
                 <p className="text-sm text-gray-500">{new Date(o.createdAt).toLocaleString('fr-FR')} : {o.phone} : {o.city}, {o.district}</p>
+                {o.email && <p className="text-sm text-gray-500">E-mail : {o.email}</p>}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold">{o.total.toLocaleString('fr-FR')} FCFA</span>
@@ -42,6 +50,8 @@ export default function Commandes() {
                   {STATUTS.map(s => <option key={s} value={s}>{LIBELLES[s]}</option>)}
                 </select>
                 <button onClick={() => waContact(o)} className="rounded-full bg-[#25D366] px-3 py-1 text-xs font-semibold text-white">WhatsApp client</button>
+                <button onClick={() => window.open('/facture/' + o.reference, '_blank')} className="rounded-full border border-black/10 px-3 py-1 text-xs font-semibold">Facture</button>
+                <button onClick={() => renvoyerFacture(o)} className="rounded-full border border-black/10 px-3 py-1 text-xs font-semibold">Renvoyer par e-mail</button>
                 <button onClick={() => setOpen(o)} className="text-sm text-or-fonce hover:underline">Détails</button>
               </div>
             </div>

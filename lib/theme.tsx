@@ -12,7 +12,7 @@ export const PALETTES: Record<string, { label: string; c: Record<string, string>
   'vert-sauge': { label: 'Vert sauge', c: { creme: '#F1F5F0', carte: '#FFFFFF', encre: '#233226', nuit: '#2C3B2E', or: '#6E8F6B', orClair: '#8FAD8C', orFonce: '#547050' } }
 };
 
-export const POLICES = ['Playfair Display', 'Cormorant Garamond', 'Lora', 'Poppins', 'Montserrat', 'DM Sans', 'Inter'];
+export const POLICES = ['Playfair Display', 'Cormorant Garamond', 'Marcellus', 'DM Serif Display', 'Lora', 'Poppins', 'Montserrat', 'DM Sans', 'Jost', 'Inter'];
 export const TAILLES = [
   { v: 0, label: 'A-', px: '87.5%' }, { v: 1, label: 'A', px: '100%' },
   { v: 2, label: 'A+', px: '112.5%' }, { v: 3, label: 'A++', px: '125%' }

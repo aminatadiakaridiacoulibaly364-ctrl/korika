@@ -12,6 +12,7 @@ export default function Footer({ storeName, whatsapp, contactEmail, pickupAddres
           <Link href="/catalogue" className="block py-1 hover:text-or">Boutique</Link>
           <Link href="/mon-compte" className="block py-1 hover:text-or">Mon compte</Link>
           <Link href="/panier" className="block py-1 hover:text-or">Panier</Link>
+          <Link href="/suivi" className="block py-1 hover:text-or">Suivi de commande</Link>
         </div>
         <div className="text-sm">
           <p className="mb-2 font-semibold">Contact</p>

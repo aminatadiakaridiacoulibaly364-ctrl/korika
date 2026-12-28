@@ -8,7 +8,7 @@ export default function Header({ storeName, logoUrl }: { storeName: string; logo
   const [open, setOpen] = useState(false);
   const nav = [
     { href: '/', label: 'Accueil' }, { href: '/catalogue', label: 'Boutique' },
-    { href: '/catalogue?tri=nouveautes', label: 'Nouveautés' }, { href: '/mon-compte', label: 'Mon compte' }
+    { href: '/catalogue?tri=nouveautes', label: 'Nouveautés' }, { href: '/favoris', label: 'Favoris' }, { href: '/mon-compte', label: 'Mon compte' }
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-carte/90 backdrop-blur">

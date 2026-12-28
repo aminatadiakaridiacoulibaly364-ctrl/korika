@@ -60,6 +60,7 @@ model Order {
   reference   String   @unique
   status      String   @default("en_attente") // en_attente|confirmee|en_livraison|livree|annulee
   fullName    String
+  email       String?
   phone       String
   city        String
   district    String

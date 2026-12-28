@@ -1,8 +1,10 @@
-// POST : enregistre la commande côté serveur, décrémente le stock et renvoie le lien WhatsApp pré-rempli.
+// POST : enregistre la commande côté serveur, décrémente le stock, envoie la facture
+// par e-mail si le client a laissé son adresse, et renvoie le lien WhatsApp pré-rempli.
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getSession, CLIENT_COOKIE } from '@/lib/auth';
 import { buildWhatsAppLink, formatOrderMessage } from '@/lib/whatsapp';
+import { envoyerFacture } from '@/lib/mail';
 
 export async function POST(req: Request) {
   const b = await req.json();
@@ -42,5 +44,8 @@ export async function POST(req: Request) {
   // Relecture avec les articles pour le message WhatsApp.
   const full = await prisma.order.findUnique({ where: { id: order.id }, include: { items: true } });
   const whatsappUrl = buildWhatsAppLink(settings?.whatsappNumber || process.env.WHATSAPP_NUMBER || '', formatOrderMessage(full, settings || {}, b.email));
-  return NextResponse.json({ orderId: order.id, reference, whatsappUrl });
+  // Facture envoyée par e-mail si le client l'a laissé (sinon elle reste consultable en ligne).
+  let factureEnvoyee = false;
+  try { factureEnvoyee = await envoyerFacture(full, settings || {}, b.email); } catch {}
+  return NextResponse.json({ orderId: order.id, reference, whatsappUrl, invoiceUrl: `/facture/${reference}`, invoiceEmailed: factureEnvoyee });
 }

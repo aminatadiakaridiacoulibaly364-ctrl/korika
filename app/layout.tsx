@@ -25,7 +25,7 @@ const defauts: Record<string, string> = {
 };
 
 // Polices proposées aux visiteurs : chargées une fois pour toutes pour un changement instantané.
-const TOUTES_POLICES = ['Playfair Display', 'Cormorant Garamond', 'Lora', 'Poppins', 'Montserrat', 'DM Sans', 'Inter'];
+const TOUTES_POLICES = ['Playfair Display', 'Cormorant Garamond', 'Marcellus', 'DM Serif Display', 'Lora', 'Poppins', 'Montserrat', 'DM Sans', 'Jost', 'Inter'];
 const fontsUrl = `https://fonts.googleapis.com/css2?${TOUTES_POLICES.map(f => `family=${f.replace(/ /g, '+')}:wght@300;400;500;600;700`).join('&')}&display=swap`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
