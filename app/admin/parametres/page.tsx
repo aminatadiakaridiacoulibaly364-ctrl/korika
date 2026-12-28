@@ -24,7 +24,8 @@ const CHAMPS: Array<[string, string]> = [
 const DESIGNS = [
   { id: 'signature', nom: 'Signature', desc: 'La mise en page actuelle : grand héro, collections, sélection, avis.' },
   { id: 'boutique', nom: 'Boutique', desc: 'Direct à l\'essentiel : tous les produits affichés dès le haut de l\'accueil.' },
-  { id: 'vitrine', nom: 'Vitrine', desc: 'Grande photo en pleine largeur avec le titre au centre, effet magazine.' }
+  { id: 'vitrine', nom: 'Vitrine', desc: 'Grande photo en pleine largeur avec le titre au centre, effet magazine.' },
+  { id: 'shein', nom: 'Express', desc: 'Façon application de shopping : barre de recherche, onglets de catégories, grille compacte et promos bien visibles.' }
 ];
 
 export default function Parametres() {
